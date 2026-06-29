@@ -1,0 +1,25 @@
+<?php
+
+declare(strict_types=1);
+
+use Magento\Framework\Escaper;
+use Magento\Framework\View\Element\Template;
+
+/** @var Template $block */
+/** @var Escaper $escaper */
+
+$magewireViewModel = $block->getData('view_model');
+
+$magewireUtility = $magewireViewModel->utils()->magewire();
+
+?>
+<?php if ($magewireUtility->canRequireMagewireJsLibrary()): ?>
+    <script
+        id="magewire-script"
+        src="<?= $escaper->escapeUrl($magewireUtility->mechanisms()->frontendAssets()->getScriptPath()) ?>"
+        x-data="magewireScript"
+        x-bind="magewireScriptBindings"
+    ></script>
+<?php else: ?>
+    <?= $block->getChildHtml() ?>
+<?php endif ?>
