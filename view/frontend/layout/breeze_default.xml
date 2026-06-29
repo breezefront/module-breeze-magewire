@@ -6,5 +6,11 @@
         <referenceContainer name="magewire.alpinejs.load">
             <block name="script-alpine-js-script" template="Swissup_BreezeMagewire::script.phtml"/>
         </referenceContainer>
+
+        <referenceContainer name="magewire.features">
+            <block name="magewire.features.support-magento-flash-messages"
+                   template="Swissup_BreezeMagewire::magewire-features/support-magento-flash-messages/support-magento-flash-messages.phtml"
+            />
+        </referenceContainer>
     </body>
 </page>
