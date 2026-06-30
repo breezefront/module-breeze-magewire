@@ -11,6 +11,9 @@
             <block name="magewire.features.support-magento-flash-messages"
                    template="Swissup_BreezeMagewire::magewire-features/support-magento-flash-messages/support-magento-flash-messages.phtml"
             />
+            <block name="magewire.features.support-scroll-reveal"
+                   template="Swissup_BreezeMagewire::magewire-features/support-scroll-reveal/scroll-reveal.phtml"
+            />
         </referenceContainer>
     </body>
 </page>

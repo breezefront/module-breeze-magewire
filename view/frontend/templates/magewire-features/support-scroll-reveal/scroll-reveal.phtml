@@ -1,0 +1,24 @@
+<?php
+
+declare(strict_types=1);
+
+use Magento\Framework\View\Element\Template;
+use Magewirephp\Magewire\ViewModel\Magewire as MagewireViewModel;
+
+/** @var Template $block */
+/** @var MagewireViewModel $magewireViewModel */
+
+$magewireViewModel = $block->getData('view_model');
+$magewireFragment = $magewireViewModel->utils()->fragment();
+?>
+<?php $script = $magewireFragment->make()->script()->start() ?>
+<script>
+    document.addEventListener('livewire:init', () => {
+        Magewire.hook('morph', ({ el, toEl }) => {
+            if (el.classList.contains('scroll-reveal')) {
+                toEl.classList.add(...[...el.classList]);
+            }
+        });
+    });
+</script>
+<?php $script->end() ?>
