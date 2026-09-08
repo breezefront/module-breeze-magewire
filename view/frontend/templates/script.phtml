@@ -11,14 +11,14 @@ use Magento\Framework\View\Element\Template;
 $magewireViewModel = $block->getData('view_model');
 
 $magewireUtility = $magewireViewModel->utils()->magewire();
+$frontendAssets = $magewireUtility->mechanisms()->frontendAssets();
 
 ?>
 <?php if ($magewireUtility->canRequireMagewireJsLibrary()): ?>
     <script
         id="magewire-script"
         src="<?= $escaper->escapeUrl($magewireUtility->mechanisms()->frontendAssets()->getScriptPath()) ?>"
-        x-data="magewireScript"
-        x-bind="magewireScriptBindings"
+        <?= /* @noEscape */ $frontendAssets->getScriptAttributes() ?>
     ></script>
 <?php else: ?>
     <?= $block->getChildHtml() ?>

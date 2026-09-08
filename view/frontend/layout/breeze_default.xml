@@ -4,6 +4,7 @@
 >
     <body>
         <referenceContainer name="magewire.alpinejs.load">
+            <block name="script-alpine-js-magewire-runtime" template="Swissup_BreezeMagewire::runtime.phtml"/>
             <block name="script-alpine-js-script" template="Swissup_BreezeMagewire::script.phtml"/>
         </referenceContainer>
 
